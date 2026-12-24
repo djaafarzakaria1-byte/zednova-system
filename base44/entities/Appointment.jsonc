@@ -1,0 +1,109 @@
+{
+  "name": "Appointment",
+  "type": "object",
+  "properties": {
+    "patient_id": {
+      "type": "string",
+      "description": "Related Patient record id"
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "Patient name"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Patient mobile / WhatsApp number"
+    },
+    "service": {
+      "type": "string",
+      "description": "Requested service"
+    },
+    "date": {
+      "type": "string",
+      "description": "Appointment date (YYYY-MM-DD)"
+    },
+    "time": {
+      "type": "string",
+      "description": "Appointment time (HH:MM, 24h)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "completed",
+        "cancelled",
+        "no_show"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "pending",
+      "description": "Appointment status"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "whatsapp",
+        "web",
+        "manual",
+        "manychat"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "pink"
+      ],
+      "default": "manual",
+      "description": "Booking channel"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free notes"
+    },
+    "reminder_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "24h reminder sent"
+    },
+    "followup_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Post-visit follow-up sent"
+    },
+    "clinic": {
+      "type": "string",
+      "description": "Clinic key or name the booking belongs to"
+    }
+  },
+  "required": [
+    "phone"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

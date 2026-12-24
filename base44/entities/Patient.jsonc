@@ -1,0 +1,64 @@
+{
+  "name": "Patient",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Patient full name"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Mobile / WhatsApp number"
+    },
+    "service": {
+      "type": "string",
+      "description": "Last requested service"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free notes"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "whatsapp",
+        "web",
+        "manual",
+        "manychat"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "pink"
+      ],
+      "default": "manual",
+      "description": "Where the patient came from"
+    }
+  },
+  "required": [
+    "phone"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

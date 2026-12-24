@@ -1,0 +1,86 @@
+{
+  "name": "MessageLog",
+  "type": "object",
+  "properties": {
+    "phone": {
+      "type": "string",
+      "description": "Conversation phone number"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "in",
+        "out"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "description": "Message direction"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message text"
+    },
+    "intent": {
+      "type": "string",
+      "description": "Detected intent or message kind"
+    },
+    "appointment_id": {
+      "type": "string",
+      "description": "Related Appointment record id"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "received",
+        "replied",
+        "queued",
+        "sent",
+        "failed",
+        "needs_human"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "green",
+        "red",
+        "pink"
+      ],
+      "default": "received",
+      "description": "Delivery / handling status"
+    },
+    "provider_response": {
+      "type": "string",
+      "description": "WhatsApp provider response or error"
+    }
+  },
+  "required": [
+    "phone",
+    "direction",
+    "body"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

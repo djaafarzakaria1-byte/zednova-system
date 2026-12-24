@@ -1,0 +1,90 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "phone": {
+      "type": "string",
+      "description": "Conversation phone number"
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "Patient name from WhatsApp profile"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "new",
+        "ask_service",
+        "choose_slot",
+        "needs_human",
+        "done"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "red",
+        "green"
+      ],
+      "default": "new",
+      "description": "Current step of the chat engine"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "booking",
+        "reschedule"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "booking",
+      "description": "Booking or reschedule flow"
+    },
+    "service": {
+      "type": "string",
+      "description": "Selected service"
+    },
+    "offered_slots": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Last three slots offered to the patient"
+    },
+    "intent": {
+      "type": "string",
+      "description": "Last detected intent"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free notes"
+    }
+  },
+  "required": [
+    "phone"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
